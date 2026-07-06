@@ -1,0 +1,96 @@
+/*
+  Design direction: "title deed register" — this is a fractional real-world
+  asset platform, so the visual language borrows from property deeds and
+  land registry ledgers rather than a generic crypto dashboard.
+
+  Palette: ink + brass (a registry seal / engraved-plate feel)
+  Display face: Fraunces (has an ornamental italic, reads as "certificate")
+  Body face: Inter
+  Data/numeric face: IBM Plex Mono (ledger numbers, addresses, amounts)
+*/
+
+:root {
+  --ink-950: #0b0d12;
+  --ink-900: #10131a;
+  --ink-800: #161a23;
+  --ink-700: #232936;
+  --ink-400: #7a8296;
+  --paper-100: #f1eee6;
+  --paper-200: #d9d4c6;
+  --brass-300: #e4c766;
+  --brass-500: #c9a227;
+  --brass-700: #8a6f1a;
+  --green-ok: #4caf7d;
+  --red-err: #d9736c;
+
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink-950);
+  color: var(--paper-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--brass-300);
+  outline-offset: 2px;
+}
+
+/* Ledger rule — a thin horizontal line with a tick, used to separate
+   register entries. This is the page's signature structural device. */
+.ledger-rule {
+  border: none;
+  border-top: 1px solid var(--ink-700);
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.ledger-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  background: var(--brass-500);
+  border-radius: 50%;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
