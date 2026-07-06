@@ -5,13 +5,16 @@
  * signer for Soroban dApps. Swapping in another wallet (Albedo, xBull, or
  * a wallet-selector library like Stellar Wallets Kit) only requires changing
  * this file; nothing else in the app depends on Freighter directly.
+ *
+ * API note: this targets the @stellar/freighter-api version where methods
+ * return plain values (boolean / string) and throw on error, rather than
+ * returning { error } objects — e.g. getPublicKey() instead of getAddress().
  */
 import {
   isConnected,
   isAllowed,
   setAllowed,
-  requestAccess,
-  getAddress,
+  getPublicKey,
   signTransaction,
 } from "@stellar/freighter-api";
 
@@ -22,31 +25,21 @@ export interface WalletState {
 
 export async function connectWallet(): Promise<WalletState> {
   const connected = await isConnected();
-  if (!connected.isConnected) {
+  if (!connected) {
     throw new Error("Freighter is not installed. Get it at https://www.freighter.app");
   }
 
   const allowed = await isAllowed();
-  if (!allowed.isAllowed) {
-    const access = await requestAccess();
-    if (access.error) {
-      throw new Error(access.error);
-    }
-  } else {
+  if (!allowed) {
     await setAllowed();
   }
 
-  const { address, error } = await getAddress();
-  if (error) throw new Error(error);
+  const address = await getPublicKey();
 
   return { connected: true, address };
 }
 
 /** Ask the connected wallet to sign an unsigned transaction XDR string. */
 export async function signXdr(xdr: string, networkPassphrase: string): Promise<string> {
-  const result = await signTransaction(xdr, { networkPassphrase });
-  if (result.error) {
-    throw new Error(result.error);
-  }
-  return result.signedTxXdr;
+  return signTransaction(xdr, { networkPassphrase });
 }
