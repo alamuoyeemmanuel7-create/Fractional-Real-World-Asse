@@ -1,3 +1,7 @@
+
+[![CI](https://github.com/alamuoyeemmanuel7-create/Fractional-Real-World-Asse/actions/workflows/ci.yml/badge.svg)](https://github.com/alamuoyeemmanuel7-create/Fractional-Real-World-Asse/actions/workflows/ci.yml)
+
+
 # Deed — Fractional Real-World Asset Registry on Stellar
 
 Deed is a small, full-stack dApp for tokenizing a real-world asset (property,
